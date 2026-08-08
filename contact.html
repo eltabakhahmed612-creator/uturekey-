@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تواصل معنا | Future Key</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00ff88;
+            --primary-dark: #00cc6a;
+            --secondary: #00d4aa;
+            --bg-dark: #050505;
+            --bg-card: #0a0a0a;
+            --bg-card-light: #111111;
+            --text-muted: #666;
+            --border-subtle: rgba(255,255,255,0.06);
+            --border-glow: rgba(0,255,136,0.15);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Tajawal', sans-serif; background: var(--bg-dark); color: #fff; min-height: 100vh; }
+        .reveal { opacity: 0; transform: translateY(60px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-left { opacity: 0; transform: translateX(-60px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal-left.active { opacity: 1; transform: translateX(0); }
+        .reveal-right { opacity: 0; transform: translateX(60px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal-right.active { opacity: 1; transform: translateX(0); }
+        
+        .navbar { 
+            position: fixed; top: 0; width: 100%; padding: 16px 5%; 
+            display: flex; justify-content: space-between; align-items: center; 
+            z-index: 1000; background: rgba(5,5,5,0.85); backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--border-subtle); transition: all 0.4s ease;
+        }
+        .navbar.scrolled { padding: 12px 5%; background: rgba(5,5,5,0.95); box-shadow: 0 4px 30px rgba(0,0,0,0.5); }
+        .logo { 
+            display: flex; align-items: center; gap: 14px;
+            font-size: 26px; font-weight: 900; letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary)); 
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+        }
+        .logo-icon {
+            width: 42px; height: 42px; border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; color: #000; font-weight: 900;
+            box-shadow: 0 4px 20px rgba(0,255,136,0.25);
+        }
+        .nav-links { display: flex; gap: 40px; list-style: none; align-items: center; }
+        .nav-links a { color: #aaa; text-decoration: none; font-weight: 500; transition: 0.3s; position: relative; font-size: 0.95rem; }
+        .nav-links a:hover { color: #fff; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -6px; right: 0; width: 0; height: 2px; background: var(--primary); transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1); border-radius: 2px; }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a.active { color: var(--primary); }
+        .nav-links a.active::after { width: 100%; }
+        .mobile-menu-btn { display: none; background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+        
+        .contact-section { padding: 160px 5% 100px; max-width: 1200px; margin: 0 auto; }
+        .contact-header { text-align: center; margin-bottom: 80px; }
+        .contact-header h1 { font-size: 3.5rem; font-weight: 900; margin-bottom: 20px; }
+        .contact-header h1 span { background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .contact-header p { color: #666; font-size: 1.2rem; max-width: 550px; margin: 0 auto; line-height: 1.8; }
+        
+        .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; }
+        
+        .contact-info { display: flex; flex-direction: column; gap: 20px; }
+        .info-card {
+            background: linear-gradient(145deg, var(--bg-card-light), var(--bg-card)); padding: 30px; border-radius: 20px;
+            border: 1px solid var(--border-subtle); display: flex; align-items: center; gap: 20px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .info-card:hover { transform: translateX(-10px); border-color: var(--border-glow); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .info-icon { width: 55px; height: 55px; border-radius: 16px; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; color: #000; }
+        .info-content h3 { margin-bottom: 6px; color: var(--primary); font-size: 1.1rem; font-weight: 700; }
+        .info-content p { color: #555; font-size: 0.95rem; }
+        .info-content a { color: #ccc; text-decoration: none; transition: 0.3s; }
+        .info-content a:hover { color: var(--primary); }
+        
+        .social-connect {
+            background: linear-gradient(145deg, var(--bg-card-light), var(--bg-card)); padding: 30px; border-radius: 20px;
+            border: 1px solid var(--border-subtle); margin-top: 10px;
+        }
+        .social-connect h3 { color: var(--primary); margin-bottom: 20px; font-size: 1.1rem; font-weight: 700; }
+        .social-connect .social-row { display: flex; gap: 12px; }
+        .social-connect a {
+            width: 50px; height: 50px; border-radius: 14px; background: rgba(255,255,255,0.03);
+            display: flex; align-items: center; justify-content: center; color: #888;
+            font-size: 1.3rem; transition: all 0.3s; text-decoration: none; border: 1px solid var(--border-subtle);
+        }
+        .social-connect a:hover { background: linear-gradient(135deg, var(--primary), var(--secondary)); transform: translateY(-5px); color: #000; border-color: transparent; }
+        
+        .contact-form {
+            background: linear-gradient(145deg, var(--bg-card-light), var(--bg-card)); padding: 50px; border-radius: 28px;
+            border: 1px solid var(--border-subtle);
+        }
+        .form-group { margin-bottom: 25px; }
+        .form-group label { display: block; margin-bottom: 10px; color: var(--primary); font-weight: 600; font-size: 0.95rem; }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%; padding: 16px 20px; background: rgba(255,255,255,0.03); border: 1px solid var(--border-subtle);
+            border-radius: 14px; color: #fff; font-family: 'Tajawal', sans-serif; font-size: 1rem; outline: none; transition: 0.3s;
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--primary); box-shadow: 0 0 25px rgba(0,255,136,0.08); }
+        .form-group textarea { min-height: 150px; resize: vertical; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .btn {
+            width: 100%; padding: 18px; background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #000; border: none; border-radius: 14px; font-size: 1.1rem; font-weight: 800;
+            cursor: pointer; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); font-family: 'Tajawal', sans-serif;
+            box-shadow: 0 10px 30px rgba(0,255,136,0.2); display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(0,255,136,0.35); }
+        
+        .whatsapp-direct {
+            background: linear-gradient(145deg, #0a1f0a, #051005); padding: 30px; border-radius: 20px;
+            border: 1px solid rgba(37,211,102,0.15); margin-top: 20px; text-align: center;
+        }
+        .whatsapp-direct h3 { color: #25d366; margin-bottom: 15px; font-size: 1.2rem; }
+        .whatsapp-direct p { color: #555; margin-bottom: 20px; font-size: 0.95rem; }
+        .whatsapp-btn {
+            display: inline-flex; align-items: center; gap: 10px; padding: 16px 40px;
+            background: #25d366; color: #fff; border: none; border-radius: 50px;
+            font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: 0.3s;
+            font-family: 'Tajawal', sans-serif; text-decoration: none;
+            box-shadow: 0 10px 30px rgba(37,211,102,0.25);
+        }
+        .whatsapp-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(37,211,102,0.4); }
+        
+        .success-message {
+            display: none; background: rgba(0,255,136,0.08); border: 1px solid rgba(0,255,136,0.2);
+            padding: 25px; border-radius: 14px; margin-bottom: 25px; color: var(--primary); text-align: center; font-size: 1.05rem;
+        }
+        .success-message i { margin-left: 10px; font-size: 1.3rem; }
+        
+        .faq { padding: 100px 5%; background: linear-gradient(180deg, var(--bg-dark), var(--bg-card)); }
+        .faq-grid { max-width: 800px; margin: 0 auto; }
+        .faq-item {
+            background: linear-gradient(145deg, rgba(255,255,255,0.02), transparent); border: 1px solid var(--border-subtle);
+            border-radius: 16px; margin-bottom: 15px; overflow: hidden; transition: 0.3s;
+        }
+        .faq-item:hover { border-color: rgba(0,255,136,0.1); }
+        .faq-question {
+            padding: 22px 25px; display: flex; justify-content: space-between; align-items: center;
+            cursor: pointer; font-weight: 700; font-size: 1.05rem; transition: 0.3s;
+        }
+        .faq-question:hover { color: var(--primary); }
+        .faq-question i { transition: 0.3s; color: #555; }
+        .faq-answer {
+            padding: 0 25px; max-height: 0; overflow: hidden; transition: 0.4s;
+            color: #666; line-height: 1.9; font-size: 0.95rem;
+        }
+        .faq-item.active .faq-answer { padding: 0 25px 22px; max-height: 300px; }
+        .faq-item.active .faq-question i { transform: rotate(180deg); color: var(--primary); }
+        
+        footer { background: #020202; padding: 80px 5% 30px; border-top: 1px solid var(--border-subtle); }
+        .footer-content { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 50px; max-width: 1200px; margin: 0 auto; }
+        .footer-section h3 { color: var(--primary); margin-bottom: 25px; font-size: 1.2rem; font-weight: 700; }
+        .footer-section p, .footer-section a { color: #555; text-decoration: none; line-height: 2.2; transition: 0.3s; display: block; font-size: 0.95rem; }
+        .footer-section a:hover { color: var(--primary); padding-right: 5px; }
+        .footer-desc { color: #555; line-height: 2; margin-bottom: 25px; font-size: 0.95rem; }
+        .footer-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+        .footer-brand-icon {
+            width: 45px; height: 45px; border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem; color: #000; font-weight: 900;
+        }
+        .footer-brand h3 { margin: 0; font-size: 1.5rem; }
+        .social-links { display: flex; gap: 12px; margin-top: 25px; }
+        .social-links a { width: 45px; height: 45px; border-radius: 12px; background: rgba(255,255,255,0.03); display: flex; align-items: center; justify-content: center; color: #888; font-size: 1.1rem; transition: all 0.3s; border: 1px solid var(--border-subtle); }
+        .social-links a:hover { background: linear-gradient(135deg, var(--primary), var(--secondary)); transform: translateY(-3px); color: #000; border-color: transparent; }
+        .footer-bottom { text-align: center; margin-top: 60px; padding-top: 25px; border-top: 1px solid var(--border-subtle); color: #333; font-size: 0.9rem; }
+        
+        .whatsapp-fixed {
+            position: fixed; bottom: 30px; left: 30px; z-index: 1000;
+            width: 60px; height: 60px; background: #25d366; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 5px 25px rgba(37,211,102,0.4); animation: pulse 2s infinite;
+            text-decoration: none; color: #fff; font-size: 1.8rem; transition: 0.3s;
+        }
+        .whatsapp-fixed:hover { transform: scale(1.1); }
+        @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,0.7)} 70%{box-shadow:0 0 0 20px rgba(37,211,102,0)} }
+        
+        @media (max-width: 1024px) {
+            .contact-grid { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .contact-header h1 { font-size: 2.5rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+            .footer-content { grid-template-columns: 1fr; }
+        }
+    
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed; top: 0; right: -100%; width: 80%; max-width: 320px; height: 100vh;
+            background: linear-gradient(145deg, var(--bg-card-light), var(--bg-card));
+            z-index: 2000; padding: 100px 30px 30px; transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border-left: 1px solid var(--border-subtle);
+        }
+        .mobile-menu.open { right: 0; }
+        .mobile-menu-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 1999;
+            opacity: 0; visibility: hidden; transition: all 0.3s;
+        }
+        .mobile-menu-overlay.open { opacity: 1; visibility: visible; }
+        .mobile-menu a {
+            display: block; padding: 18px 0; color: #aaa; text-decoration: none;
+            font-size: 1.2rem; font-weight: 600; border-bottom: 1px solid var(--border-subtle);
+            transition: 0.3s;
+        }
+        .mobile-menu a:hover { color: var(--primary); padding-right: 10px; }
+        .mobile-menu a.active { color: var(--primary); }
+        .mobile-menu-close {
+            position: absolute; top: 20px; left: 20px; background: none; border: none;
+            color: #fff; font-size: 1.5rem; cursor: pointer;
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="logo" style="text-decoration:none;">
+            <div class="logo-icon">FK</div>
+            Future Key
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="about.html">من نحن</a></li>
+            <li><a href="services.html">خدماتنا</a></li>
+            <li><a href="portfolio.html">أعمالنا</a></li>
+            <li><a href="contact.html" class="active">تواصل معنا</a></li>
+        </ul>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="فتح القائمة"><i class="fas fa-bars"></i></button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay" id="mobileOverlay" onclick="toggleMobileMenu()"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-menu-close" onclick="toggleMobileMenu()"><i class="fas fa-times"></i></button>
+        <a href="index.html">الرئيسية</a>
+        <a href="about.html">من نحن</a>
+        <a href="services.html">خدماتنا</a>
+        <a href="portfolio.html">أعمالنا</a>
+        <a href="contact.html">تواصل معنا</a>
+    </div>
+
+
+    <section class="contact-section">
+        <div class="contact-header">
+            <h1>تواصل <span>معنا</span></h1>
+            <p>نحن هنا لمساعدتك في تحقيق رؤيتك الرقمية. لا تتردد في التواصل معنا وسنرد عليك في أقرب وقت</p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="info-card reveal-left">
+                    <div class="info-icon"><i class="fab fa-whatsapp"></i></div>
+                    <div class="info-content">
+                        <h3>واتساب</h3>
+                        <p><a href="https://wa.me/201113038209">01113038209</a></p>
+                    </div>
+                </div>
+                
+                <div class="info-card reveal-left">
+                    <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="info-content">
+                        <h3>البريد الإلكتروني</h3>
+                        <p><a href="mailto:info@futurekey.com">info@futurekey.com</a></p>
+                    </div>
+                </div>
+                
+                <div class="info-card reveal-left">
+                    <div class="info-icon"><i class="fas fa-clock"></i></div>
+                    <div class="info-content">
+                        <h3>ساعات العمل</h3>
+                        <p>السبت - الخميس: 9:00 ص - 6:00 م</p>
+                    </div>
+                </div>
+
+                <div class="social-connect reveal-left">
+                    <h3>تابعنا على</h3>
+                    <div class="social-row">
+                        <a href="https://facebook.com"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="whatsapp-direct reveal-left">
+                    <h3><i class="fab fa-whatsapp" style="margin-left:8px"></i> تواصل مباشر على الواتساب</h3>
+                    <p>ابعت رسالتك على طول من غير ما تفتح الواتساب</p>
+                    <a href="https://wa.me/201113038209?text=أهلاً%20Future%20Key،%20أنا%20مهتم%20بخدماتكم" class="whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> إرسال رسالة الآن
+                    </a>
+                </div>
+            </div>
+
+            <div class="contact-form reveal-right">
+                <div class="success-message" id="successMsg">
+                    <i class="fas fa-check-circle"></i> تم إرسال رسالتك بنجاح! سنقوم بالرد عليك في أقرب وقت ممكن.
+                </div>
+                <form id="contactForm" onsubmit="handleSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>الاسم الكامل</label>
+                            <input type="text" id="cName" required placeholder="أدخل اسمك الكامل">
+                        </div>
+                        <div class="form-group">
+                            <label>البريد الإلكتروني</label>
+                            <input type="email" id="cEmail" required placeholder="example@email.com">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>رقم الهاتف</label>
+                            <input type="tel" id="cPhone" placeholder="01X XXXX XXXX">
+                        </div>
+                        <div class="form-group">
+                            <label>نوع الخدمة</label>
+                            <select id="cService" required>
+                                <option value="">اختر الخدمة المطلوبة</option>
+                                <option value="website">تصميم موقع إلكتروني</option>
+                                <option value="seo">تحسين محركات البحث</option>
+                                <option value="ecommerce">متجر إلكتروني</option>
+                                <option value="branding">هوية بصرية</option>
+                                <option value="marketing">تسويق رقمي</option>
+                                <option value="other">أخرى</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>الميزانية المتوقعة</label>
+                        <select id="cBudget">
+                            <option value="">اختر الميزانية</option>
+                            <option value="499">499 دولار (الباقة الأساسية)</option>
+                            <option value="999">999 دولار (الباقة الاحترافية)</option>
+                            <option value="1499">1499 دولار (الباقة المتكاملة)</option>
+                            <option value="1999">1999 دولار (الباقة البريميوم)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>رسالتك</label>
+                        <textarea id="cMessage" required placeholder="صف مشروعك أو استفسارك بالتفصيل..."></textarea>
+                    </div>
+                    <button type="submit" class="btn">إرسال الرسالة <i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq">
+        <h2 class="reveal" style="text-align:center; font-size:2.5rem; margin-bottom:60px; font-weight:900;">الأسئلة <span style="color:var(--primary);">الشائعة</span></h2>
+        <div class="faq-grid">
+            <div class="faq-item reveal">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    كم تستغرق مدة تنفيذ الموقع؟
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    مدة التنفيذ تعتمد على تعقيد المشروع. عادةً ما يستغرق موقع تعريفي من 7 إلى 10 أيام، بينما المشاريع الأكبر قد تستغرق من 3 إلى 6 أسابيع. نلتزم دائماً بالمواعيد المتفق عليها.
+                </div>
+            </div>
+            <div class="faq-item reveal">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    هل تقدمون دعم فني بعد التسليم؟
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    نعم بالتأكيد! نقدم دعم فني مجاني لمدة 3 أشهر بعد تسليم المشروع. كما نقدم باقات صيانة سنوية بأسعار تنافسية تشمل التحديثات والتعديلات.
+                </div>
+            </div>
+            <div class="faq-item reveal">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    ما هي طرق الدفع المتاحة؟
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    نقبل الدفع عبر فودافون كاش، التحويل البنكي، انستا باي، والدفع عند الاستلام للعملاء في القاهرة. نظام الدفع عادةً 50% مقدم و50% عند التسليم.
+                </div>
+            </div>
+            <div class="faq-item reveal">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    هل يمكنني طلب تعديلات على التصميم؟
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    نعم، نقدم تعديلات غير محدودة على مرحلة التصميم قبل البدء في البرمجة. بعد البرمجة، نقدم تعديلات مجانية لمدة شهر من تاريخ التسليم.
+                </div>
+            </div>
+            <div class="faq-item reveal">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    هل تقدمون استضافة ودومين؟
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    نعم، نقدم دومين مجاني لمدة سنة مع جميع باقاتنا. كما نساعدك في اختيار أفضل استضافة تناسب احتياجات موقعك ونقوم برفع الموقع مجاناً.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-brand">
+                    <div class="footer-brand-icon">FK</div>
+                    <h3>Future Key</h3>
+                </div>
+                <p class="footer-desc">نحن نصنع الفرق في العالم الرقمي بحلول مبتكرة ومتكاملة لعملائنا في جميع أنحاء العالم. نؤمن بأن التقنية هي مفتاح النجاح.</p>
+                <div class="social-links">
+                    <a href="https://facebook.com"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://instagram.com"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>روابط سريعة</h3>
+                <a href="index.html">الرئيسية</a>
+                <a href="about.html">من نحن</a>
+                <a href="services.html">خدماتنا</a>
+                <a href="portfolio.html">أعمالنا</a>
+                <a href="contact.html">تواصل معنا</a>
+            </div>
+            <div class="footer-section">
+                <h3>خدماتنا</h3>
+                <a href="services.html">تصميم المواقع</a>
+                <a href="services.html">SEO</a>
+                <a href="services.html">المتاجر الإلكترونية</a>
+                <a href="services.html">الهوية البصرية</a>
+            </div>
+            <div class="footer-section">
+                <h3>تواصل معنا</h3>
+                <a href="https://wa.me/201113038209"><i class="fab fa-whatsapp" style="margin-left:8px"></i> 01113038209</a>
+                <a href="mailto:info@futurekey.com"><i class="fas fa-envelope" style="margin-left:8px"></i> info@futurekey.com</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>جميع الحقوق محفوظة © 2026 Future Key | صُنع بإتقان في مصر 🇪🇬</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/201113038209" class="whatsapp-fixed">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        function handleSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('cName').value;
+            const email = document.getElementById('cEmail').value;
+            const phone = document.getElementById('cPhone').value;
+            const service = document.getElementById('cService').value;
+            const budget = document.getElementById('cBudget').value;
+            const message = document.getElementById('cMessage').value;
+            
+            const serviceNames = {
+                'website': 'تصميم موقع إلكتروني',
+                'seo': 'تحسين محركات البحث',
+                'ecommerce': 'متجر إلكتروني',
+                'branding': 'هوية بصرية',
+                'marketing': 'تسويق رقمي',
+                'other': 'أخرى'
+            };
+            
+            const budgetNames = {
+                '499': '499 دولار (أساسية)',
+                '999': '999 دولار (احترافية)',
+                '1499': '1499 دولار (متكاملة)',
+                '1999': '1999 دولار (بريميوم)'
+            };
+            
+            const waMsg = `طلب خدمة من Future Key%0A%0A` +
+                `👤 الاسم: ${name}%0A` +
+                `📧 الإيميل: ${email}%0A` +
+                `📱 التليفون: ${phone || 'لم يتم إدخاله'}%0A` +
+                `🛠️ الخدمة: ${serviceNames[service] || service}%0A` +
+                `💰 الميزانية: ${budgetNames[budget] || budget || 'لم يتم التحديد'}%0A` +
+                `📝 الرسالة: ${message}`;
+            
+            location.href = `https://wa.me/201113038209?text=${waMsg}`;
+            
+            document.getElementById('successMsg').style.display = 'block';
+            document.getElementById('contactForm').reset();
+            setTimeout(() => {
+                document.getElementById('successMsg').style.display = 'none';
+            }, 6000);
+        }
+        
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            const allItems = document.querySelectorAll('.faq-item');
+            allItems.forEach(i => { if (i !== item) i.classList.remove('active'); });
+            item.classList.toggle('active');
+        }
+        
+        const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+        const revealOnScroll = () => {
+            revealElements.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                const elementVisible = 80;
+                if (elementTop < windowHeight - elementVisible) {
+                    el.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+    
+        // Mobile menu
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('open');
+            document.getElementById('mobileOverlay').classList.toggle('open');
+            document.body.style.overflow = document.getElementById('mobileMenu').classList.contains('open') ? 'hidden' : '';
+        }
+    </script>
+
+</body>
+</html>
